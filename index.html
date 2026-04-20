@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preludio — Negocios listos para ejecutar</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,700;0,800;0,900;1,400;1,700&family=DM+Mono:wght@300;400&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+:root{
+  --crema:#F5EFE0;
+  --crema2:#EDE5D0;
+  --crema3:#E3D9C2;
+  --blanco:#FDF9F3;
+  --rojo:#C4463A;
+  --rojo2:#B33D32;
+  --amarillo:#F0DC8C;
+  --text:#2A1F1A;
+  --text2:#5A4A3A;
+  --muted:#9A8A7A;
+  --border:rgba(42,31,26,0.1);
+  --rojo-l:rgba(196,70,58,0.1);
+}
+
+body{font-family:'Nunito',sans-serif;background:var(--crema);color:var(--text);overflow-x:hidden}
+
+/* GRAIN */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:999;opacity:.5;
+}
+
+/* DOT PATTERN */
+.dot-pattern{
+  position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(196,70,58,0.07) 1.5px,transparent 1.5px);
+  background-size:30px 30px;
+  pointer-events:none;
+}
+
+/* ── PUNTO SVG DEL LOGO ── */
+.dot-sun{
+  display:inline-block;
+  width:10px;height:10px;
+  background:var(--rojo);
+  border-radius:50%;
+  flex-shrink:0;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:18px 64px;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(245,239,224,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(42,31,26,0.06);
+}
+.nav-logo img{
+  height:34px;
+  
+}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-link{
+  font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--text2);cursor:pointer;transition:color .2s;text-decoration:none;
+}
+.nav-link:hover{color:var(--rojo)}
+.nav-cta{
+  background:var(--rojo);color:var(--amarillo);
+  padding:10px 22px;border-radius:99px;
+  font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  cursor:pointer;transition:all .2s;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;border:none;
+}
+.nav-cta:hover{background:var(--rojo2);transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:140px 64px 100px;
+  position:relative;text-align:center;overflow:hidden;
+}
+/* Puntos flotantes */
+.hero-dot{position:absolute;border-radius:50%;pointer-events:none}
+
+.hero-label{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--amarillo);color:var(--text);
+  padding:8px 18px;border-radius:99px;
+  font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:32px;
+  opacity:0;animation:up .7s ease .2s forwards;
+}
+.hero-logo{
+  margin-bottom:28px;
+  opacity:0;animation:up .9s ease .3s forwards;
+}
+.hero-logo img{
+  height:110px;
+  
+}
+.hero-tagline{
+  margin-bottom:24px;
+  opacity:0;animation:up .7s ease .5s forwards;
+}
+.hero-tagline img{
+  height:20px;
+  
+  opacity:.65;
+}
+.hero-sub{
+  font-size:18px;color:var(--text2);font-weight:400;line-height:1.7;
+  max-width:500px;margin:0 auto 48px;
+  opacity:0;animation:up .8s ease .7s forwards;
+}
+.hero-sub strong{color:var(--rojo);font-weight:800}
+.hero-ctas{
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:up .7s ease .9s forwards;
+}
+
+/* BTNS */
+.btn-primary{
+  background:var(--rojo);color:var(--amarillo);
+  padding:16px 36px;border-radius:99px;
+  font-size:13px;font-weight:800;letter-spacing:.04em;
+  cursor:pointer;transition:all .25s;border:none;text-decoration:none;display:inline-block;
+}
+.btn-primary:hover{background:var(--rojo2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(196,70,58,.25)}
+.btn-secondary{
+  color:var(--text2);padding:16px 28px;border-radius:99px;
+  font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;
+  border:2px solid var(--border);text-decoration:none;display:inline-block;
+}
+.btn-secondary:hover{border-color:var(--rojo);color:var(--rojo)}
+
+.hero-scroll{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  opacity:0;animation:up .6s ease 1.3s forwards;
+}
+.hero-scroll span{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.scroll-dots{display:flex;flex-direction:column;gap:4px;align-items:center}
+.scroll-dot{width:4px;height:4px;border-radius:50%;background:var(--rojo);animation:scrollD 1.5s ease infinite}
+.scroll-dot:nth-child(2){animation-delay:.2s}
+.scroll-dot:nth-child(3){animation-delay:.4s}
+@keyframes scrollD{0%,100%{opacity:.2}50%{opacity:.8}}
+
+/* ── STATS ── */
+.stats{
+  background:var(--rojo);padding:28px 64px;
+  display:flex;justify-content:center;gap:72px;
+  position:relative;overflow:hidden;
+}
+.stats::before{content:'';position:absolute;left:-60px;top:50%;transform:translateY(-50%);width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.05)}
+.stats::after{content:'';position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.05)}
+.stat{text-align:center}
+.stat-num{font-size:36px;font-weight:900;color:var(--amarillo);line-height:1;margin-bottom:5px}
+.stat-label{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(240,220,140,.55)}
+
+/* ── SECTIONS ── */
+section{padding:96px 64px;position:relative;overflow:hidden}
+.sec-inner{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+.sec-label{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--rojo);margin-bottom:14px;
+}
+.sec-title{font-family:'Nunito',sans-serif;font-size:42px;font-weight:900;color:var(--text);line-height:1.1;margin-bottom:14px;letter-spacing:-.01em}
+.sec-title em{font-style:normal;color:var(--rojo)}
+.sec-desc{font-size:15px;color:var(--text2);font-weight:400;line-height:1.75;max-width:520px}
+
+/* ── PROBLEMA ── */
+.prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+.prob-card{padding:36px;border-radius:20px;position:relative;overflow:hidden}
+.prob-card.sin{background:var(--blanco);border:2px solid var(--border)}
+.prob-card.con{background:var(--rojo);border:2px solid var(--rojo)}
+.prob-card.con::before{content:'';position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.05);right:-40px;bottom:-40px}
+.prob-card.con::after{content:'';position:absolute;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.05);right:70px;bottom:70px}
+.prob-tag{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+.sin .prob-tag{color:var(--muted)} .con .prob-tag{color:var(--amarillo)}
+.prob-tag .ds{width:6px;height:6px;border-radius:50%}
+.sin .prob-tag .ds{background:var(--muted)} .con .prob-tag .ds{background:var(--amarillo)}
+.prob-card h3{font-size:22px;font-weight:900;margin-bottom:18px}
+.sin h3{color:var(--text)} .con h3{color:var(--amarillo)}
+.prob-items{display:flex;flex-direction:column;gap:10px}
+.prob-item{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:500;line-height:1.5}
+.sin .prob-item{color:var(--text2)} .con .prob-item{color:rgba(255,255,255,.88)}
+.prob-tiempo{margin-top:22px;padding:14px 18px;border-radius:12px;display:inline-flex;gap:12px;align-items:center}
+.sin .prob-tiempo{background:var(--crema2)} .con .prob-tiempo{background:rgba(255,255,255,.1)}
+.pt-num{font-size:30px;font-weight:900;line-height:1}
+.sin .pt-num{color:var(--text2)} .con .pt-num{color:var(--amarillo)}
+.pt-label{font-size:12px;font-weight:600;line-height:1.5}
+.sin .pt-label{color:var(--muted)} .con .pt-label{color:rgba(255,255,255,.65)}
+
+/* ── CAMINO ── */
+.camino-box{
+  background:var(--blanco);border-radius:24px;
+  border:2px solid var(--border);
+  padding:48px 44px;position:relative;overflow:hidden;
+  margin-top:48px;
+}
+.camino-box::before{content:'';position:absolute;top:-60px;right:-60px;width:180px;height:180px;border-radius:50%;background:rgba(196,70,58,.04)}
+.cam-endpoints{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.cam-ep{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cam-dot-start{width:16px;height:16px;border-radius:50%;background:var(--crema3);border:2px solid var(--border)}
+.cam-dot-end{width:20px;height:20px;border-radius:50%;background:var(--rojo);box-shadow:0 0 0 6px rgba(196,70,58,.15);position:relative}
+.cam-dot-end::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(196,70,58,.2);animation:cpulse 2s ease infinite}
+@keyframes cpulse{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.4);opacity:0}}
+.cam-ep-title{font-size:13px;font-weight:800;color:var(--text)}
+.cam-ep-sub{font-size:11px;color:var(--muted);font-weight:500;max-width:110px;text-align:center;line-height:1.4}
+.cam-ep-title.red{color:var(--rojo)}
+.cam-preludio-badge{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  background:var(--rojo);color:var(--amarillo);
+  padding:6px 18px;border-radius:99px;
+  font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  white-space:nowrap;z-index:3;
+  display:flex;align-items:center;gap:8px;
+}
+.cam-preludio-badge .cbd{width:7px;height:7px;border-radius:50%;background:var(--amarillo)}
+.path-draw{stroke-dasharray:2000;stroke-dashoffset:2000}
+.path-draw.animating{animation:drawP 2.5s ease forwards}
+.path-draw.animating.fast{animation:drawP 1.5s ease .5s forwards}
+@keyframes drawP{to{stroke-dashoffset:0}}
+.cam-footer{text-align:center;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px}
+.cam-footer span{font-size:11px;font-weight:700;color:var(--text2);letter-spacing:.06em;text-transform:uppercase}
+
+/* ── QUÉ ES ── */
+.quees-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.quees-quote{font-size:25px;font-weight:800;color:var(--text);line-height:1.45;margin-bottom:20px}
+.quees-quote em{font-style:normal;color:var(--rojo)}
+.quees-text p{font-size:14.5px;color:var(--text2);line-height:1.8;font-weight:400;margin-bottom:14px}
+.qs-steps{display:flex;flex-direction:column;gap:12px}
+.qs{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;background:var(--blanco);border-radius:14px;border:2px solid var(--border);transition:border-color .2s}
+.qs:hover{border-color:rgba(196,70,58,.25)}
+.qs-num{font-size:28px;font-weight:900;color:rgba(196,70,58,.15);line-height:1;min-width:28px}
+.qs h4{font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px}
+.qs p{font-size:12.5px;color:var(--text2);font-weight:400;line-height:1.6}
+
+/* ── ENTREGABLES ── */
+.ent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:48px}
+.ent-card{
+  padding:26px;background:var(--blanco);border-radius:18px;
+  border:2px solid var(--border);transition:all .25s;position:relative;overflow:hidden;
+}
+.ent-card:hover{border-color:rgba(196,70,58,.25);transform:translateY(-3px)}
+.ent-card::after{content:'';position:absolute;bottom:-20px;right:-20px;width:60px;height:60px;border-radius:50%;background:rgba(196,70,58,.04);transition:all .3s}
+.ent-card:hover::after{width:100px;height:100px}
+.ent-ico{width:42px;height:42px;border-radius:11px;background:var(--rojo-l);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+.ent-name{font-size:15px;font-weight:800;color:var(--text);margin-bottom:7px}
+.ent-desc{font-size:12.5px;color:var(--text2);line-height:1.65;font-weight:400}
+.ent-niveles{margin-top:12px;display:flex;gap:5px;flex-wrap:wrap}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.pill.r{background:var(--rojo-l);color:var(--rojo);border:1px solid rgba(196,70,58,.2)}
+.pill.a{background:rgba(240,220,140,.25);color:#8A6A00;border:1px solid rgba(240,220,140,.5)}
+.pill.g{background:rgba(90,150,100,.1);color:#3A7A48;border:1px solid rgba(90,150,100,.2)}
+
+/* ── PANEL PREVIEW ── */
+.panel-preview-section{background:var(--crema2)}
+.pp-intro{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:48px}
+.pp-visual{
+  border-radius:20px;overflow:hidden;
+  border:2px solid var(--border);
+  box-shadow:0 24px 64px rgba(42,31,26,.12);
+  position:relative;
+}
+/* Mini topbar */
+.pp-topbar{
+  background:#1E1814;padding:10px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.pp-tb-left{display:flex;align-items:center;gap:8px}
+.pp-tb-logo{font-size:9px;font-weight:700;color:rgba(255,255,255,.35);letter-spacing:.1em}
+.pp-tb-sep{width:1px;height:10px;background:rgba(255,255,255,.1)}
+.pp-tb-marca{font-size:10px;font-weight:500;color:rgba(255,255,255,.6)}
+.pp-tb-badge{background:rgba(196,120,90,.15);color:#C4785A;padding:2px 8px;border-radius:99px;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+/* Mini app */
+.pp-app{display:flex;height:340px}
+.pp-sidebar{
+  width:140px;background:#1E1814;
+  padding:12px 8px;flex-shrink:0;
+  border-right:1px solid rgba(255,255,255,.06);
+}
+.pp-slogo{padding:0 8px 12px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:10px}
+.pp-slogo img{height:20px;}
+.pp-sec-label{font-size:7px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.2);padding:0 8px;margin-bottom:4px}
+.pp-nav-item{
+  display:flex;align-items:center;gap:7px;
+  padding:6px 8px;border-radius:6px;margin-bottom:1px;
+  font-size:10px;font-weight:600;color:rgba(255,255,255,.35);
+}
+.pp-nav-item.active{background:rgba(196,120,90,.15);color:#C4785A}
+.pp-nav-ico{width:20px;height:20px;border-radius:5px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.pp-nav-item.active .pp-nav-ico{background:rgba(196,120,90,.2)}
+/* Mini content */
+.pp-content{flex:1;background:#F5EFE0;padding:16px;overflow:hidden}
+.pp-content-header{margin-bottom:12px}
+.pp-content-label{font-size:7px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#C4463A;margin-bottom:4px}
+.pp-content-title{font-size:15px;font-weight:900;color:#2A1F1A;line-height:1.1}
+/* Mini cards */
+.pp-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px}
+.pp-card{background:white;border-radius:8px;padding:10px;border:1px solid rgba(42,31,26,.08)}
+.pp-card-ico{font-size:12px;margin-bottom:4px}
+.pp-card-name{font-size:9px;font-weight:700;color:#2A1F1A}
+.pp-card-sub{font-size:8px;color:#9A8A7A;margin-top:1px}
+/* Mini paleta */
+.pp-paleta{display:flex;gap:4px}
+.pp-swatch{flex:1;height:24px;border-radius:6px}
+
+.pp-text{max-width:460px}
+.pp-text h2{font-size:38px;font-weight:900;color:var(--text);line-height:1.1;margin-bottom:14px;letter-spacing:-.01em}
+.pp-text h2 em{font-style:normal;color:var(--rojo)}
+.pp-text p{font-size:14.5px;color:var(--text2);font-weight:400;line-height:1.8;margin-bottom:14px}
+.pp-features{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.pp-feature{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;background:var(--blanco);border-radius:10px;border:1px solid var(--border)}
+.pp-feature .pf-ico{width:28px;height:28px;border-radius:8px;background:var(--rojo-l);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.pp-feature-text{font-size:12.5px;font-weight:600;color:var(--text)}
+.pp-feature-sub{font-size:11.5px;color:var(--muted);font-weight:400}
+
+/* ── PAQUETES ── */
+.paq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.paq{background:var(--blanco);border-radius:22px;border:2px solid var(--border);padding:34px 28px;position:relative;transition:all .25s;display:flex;flex-direction:column;overflow:hidden}
+.paq::before{content:'';position:absolute;bottom:-40px;right:-40px;width:120px;height:120px;border-radius:50%;background:rgba(196,70,58,.04);transition:all .3s}
+.paq:hover{border-color:rgba(196,70,58,.25);transform:translateY(-4px)}
+.paq:hover::before{width:180px;height:180px}
+.paq.featured{background:var(--rojo);border-color:var(--rojo)}
+.paq.featured::before{background:rgba(255,255,255,.05)}
+.paq.featured::after{
+  content:'★ Más elegido';
+  position:absolute;top:-1px;left:50%;transform:translateX(-50%);
+  background:var(--amarillo);color:var(--text);
+  padding:6px 18px;border-radius:0 0 12px 12px;
+  font-size:9px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;
+}
+.paq.featured{padding-top:50px}
+.paq-level{font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+.paq:not(.featured) .paq-level{color:var(--muted)}
+.paq.featured .paq-level{color:rgba(240,220,140,.6)}
+.paq-name{font-size:26px;font-weight:900;margin-bottom:7px}
+.paq:not(.featured) .paq-name{color:var(--text)}
+.paq.featured .paq-name{color:var(--amarillo)}
+.paq-desc{font-size:13px;font-weight:400;line-height:1.6;margin-bottom:20px;min-height:52px}
+.paq:not(.featured) .paq-desc{color:var(--text2)}
+.paq.featured .paq-desc{color:rgba(255,255,255,.75)}
+.paq-cop{font-size:32px;font-weight:900;line-height:1}
+.paq:not(.featured) .paq-cop{color:var(--rojo)}
+.paq.featured .paq-cop{color:var(--amarillo)}
+.paq-usd{font-size:11px;font-weight:600;margin-top:4px;margin-bottom:20px}
+.paq:not(.featured) .paq-usd{color:var(--muted)}
+.paq.featured .paq-usd{color:rgba(240,220,140,.5)}
+.paq-div{height:1px;margin-bottom:18px}
+.paq:not(.featured) .paq-div{background:var(--border)}
+.paq.featured .paq-div{background:rgba(255,255,255,.15)}
+.paq-inc{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.paq:not(.featured) .paq-inc{color:var(--muted)}
+.paq.featured .paq-inc{color:rgba(240,220,140,.55)}
+.paq-items{display:flex;flex-direction:column;gap:8px;flex:1;margin-bottom:22px}
+.paq-item{display:flex;gap:9px;align-items:flex-start;font-size:13px;font-weight:500;line-height:1.4}
+.paq:not(.featured) .paq-item{color:var(--text)}
+.paq.featured .paq-item{color:rgba(255,255,255,.88)}
+.ico-a{width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0;margin-top:1px}
+.paq:not(.featured) .ico-a{background:rgba(196,70,58,.1);color:var(--rojo)}
+.paq.featured .ico-a{background:rgba(240,220,140,.15);color:var(--amarillo)}
+.paq-item.dim{opacity:.28}
+.paq-btn{
+  width:100%;padding:13px;border-radius:11px;
+  font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  cursor:pointer;transition:all .2s;text-align:center;text-decoration:none;display:block;
+}
+.paq:not(.featured) .paq-btn{border:2px solid var(--border);color:var(--text2);background:transparent}
+.paq:not(.featured) .paq-btn:hover{border-color:var(--rojo);color:var(--rojo)}
+.paq.featured .paq-btn{background:var(--amarillo);color:var(--text);border:2px solid var(--amarillo)}
+.paq.featured .paq-btn:hover{background:#e8d07a}
+
+.exclusivo{margin-top:16px;padding:16px 20px;background:var(--blanco);border-radius:14px;border:2px solid var(--border);display:flex;gap:12px;align-items:center}
+.exclusivo-ico{width:34px;height:34px;border-radius:50%;background:var(--rojo-l);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.exclusivo h4{font-size:13.5px;font-weight:800;color:var(--text);margin-bottom:2px}
+.exclusivo p{font-size:12px;color:var(--text2);font-weight:400;line-height:1.5}
+
+/* ── CADENA ── */
+.cadena-section{background:var(--rojo);padding:96px 64px;position:relative;overflow:hidden}
+.cadena-section::before{content:'';position:absolute;top:-100px;left:-100px;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,.04)}
+.cadena-section::after{content:'';position:absolute;bottom:-80px;right:-80px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.04)}
+.cadena-section .sec-label{color:var(--amarillo)}
+.cadena-section .sec-label .dot-sun{background:var(--amarillo)}
+.cadena-section .sec-title{color:var(--amarillo)}
+.cadena-section .sec-title em{color:white}
+.cadena-section .sec-desc{color:rgba(255,255,255,.65)}
+.cadena-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden;position:relative;z-index:1}
+.cf{padding:30px 24px;border-right:1px solid rgba(255,255,255,.1);position:relative}
+.cf:last-child{border-right:none}
+.cf::after{content:'→';position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.25);font-size:16px;z-index:2}
+.cf:last-child::after{display:none}
+.cf-num{font-size:38px;font-weight:900;color:rgba(255,255,255,.07);line-height:1;margin-bottom:10px}
+.cf-title{font-size:14px;font-weight:800;color:white;margin-bottom:6px}
+.cf-desc{font-size:12px;color:rgba(255,255,255,.6);line-height:1.65;font-weight:400}
+
+/* ── MANIFIESTO ── */
+.manifiesto-section{background:var(--crema);padding:120px 64px;text-align:center;position:relative;overflow:hidden}
+.mf-inner{max-width:680px;margin:0 auto;position:relative;z-index:1}
+.mf-quote{font-size:26px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:20px}
+.mf-quote em{font-style:normal;color:var(--rojo);font-weight:900}
+.mf-attr{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* ── FAQ ── */
+.faq-section{background:var(--crema2);padding:96px 64px}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px}
+.faq-item{padding:20px 24px;background:var(--blanco);border-radius:14px;border:2px solid var(--border);cursor:pointer;transition:border-color .2s}
+.faq-item:hover{border-color:rgba(196,70,58,.2)}
+.faq-item.open{border-color:var(--rojo)}
+.faq-q{font-size:14.5px;font-weight:800;color:var(--text);display:flex;justify-content:space-between;align-items:center;gap:14px}
+.faq-icon{width:22px;height:22px;border-radius:50%;background:var(--rojo-l);display:flex;align-items:center;justify-content:center;color:var(--rojo);font-size:14px;font-weight:900;flex-shrink:0;transition:all .3s}
+.faq-item.open .faq-icon{background:var(--rojo);color:var(--amarillo);transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.16,1,.3,1);font-size:13.5px;color:var(--text2);line-height:1.7;font-weight:400}
+.faq-item.open .faq-a{max-height:200px;margin-top:12px}
+
+/* ── CTA FINAL ── */
+.cta-final{background:var(--crema);padding:120px 64px;text-align:center;position:relative;overflow:hidden}
+.cta-final .dot-pattern{opacity:.35}
+.cta-final::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;border-radius:50%;background:rgba(196,70,58,.05);pointer-events:none}
+.cta-inner{max-width:600px;margin:0 auto;position:relative;z-index:1}
+.cta-label{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--rojo);margin-bottom:22px}
+.cta-title{font-size:52px;font-weight:900;color:var(--text);line-height:1.05;letter-spacing:-.02em;margin-bottom:18px}
+.cta-title em{font-style:normal;color:var(--rojo)}
+.cta-sub{font-size:15px;color:var(--text2);font-weight:400;line-height:1.7;margin-bottom:38px}
+.cta-note{margin-top:18px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:10px}
+
+/* ── FOOTER ── */
+footer{border-top:2px solid var(--border);padding:36px 64px;background:var(--blanco);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.footer-logo img{height:26px;}
+.footer-belief{font-size:12.5px;color:var(--muted);font-weight:500;max-width:380px;text-align:center;line-height:1.6}
+.footer-copy{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:16px 24px}
+  .nav-links .nav-link{display:none}
+  section,
+  .cadena-section,.faq-section,.cta-final,.manifiesto-section,.panel-preview-section{padding:70px 24px}
+  .stats{padding:40px 24px;flex-direction:column;gap:28px;text-align:center}
+  .hero{padding:120px 24px 80px}
+  .hero-logo img{height:80px}
+  .sec-title,.cta-title{font-size:30px}
+  .prob-grid,.quees-grid,.ent-grid,.paq-grid,.cadena-flow,.faq-grid,.pp-intro{grid-template-columns:1fr}
+  .cf{border-right:none;border-bottom:1px solid rgba(255,255,255,.1)}
+  .cf::after{display:none}
+  .pp-app{height:240px}
+  .pp-sidebar{width:100px}
+  footer{padding:32px 24px;flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" style="height:36px;display:flex;align-items:center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="200 380 800 380" style="height:100%;width:auto;display:block"><g fill="#C4463A"><path d="M720.99,444.8h0c1.93-4.45,8.64-2.27,7.59,2.47,3.22-3.64,8.92.51,6.46,4.69,4.18-2.47,8.33,3.24,4.69,6.46,4.74-1.05,6.92,5.65,2.47,7.59,4.83.46,4.83,7.52,0,7.98,4.45,1.93,2.27,8.64-2.47,7.59,3.64,3.22-.51,8.92-4.69,6.46,2.47,4.18-3.24,8.33-6.46,4.69,1.05,4.74-5.65,6.92-7.59,2.47-.46,4.83-7.52,4.83-7.98,0-1.93,4.45-8.64,2.27-7.59-2.47-3.22,3.64-8.92-.51-6.46-4.69-4.18,2.47-8.33-3.24-4.69-6.46-4.74,1.05-6.92-5.65-2.47-7.59-4.83-.46-4.83-7.52,0-7.98-4.45-1.93-2.27-8.64,2.47-7.59-3.64-3.22.51-8.92,4.69-6.46-2.47-4.18,3.24-8.33,6.46-4.69-1.05-4.74,5.65-6.92,7.59-2.47.46-4.83,7.52-4.83,7.98,0Z"/><path d="M463.7,419.9c25.56.03,40.12,22.56,40.11,47,.36,14.87-3,32.59-13.7,42.62-10.47,10.18-22.86,10.07-36.43,10.09-17.14.38-14.05,14.25-20.8,24.75-5.51,8.44-17.73,4.77-19.86-4.28-1.38-6.7-.65-11.14-.84-20.27,0-4.93,0-9.66,0-14.73,0-20.15-.02-45.59.02-64.43-1.07-19.43,14.69-18.02,29.41-18.79,7.31-.39,14.56-1.98,21.89-1.96h.19ZM436.72,470c0,6.79,1.21,13.57,4,19.22,4.14,9.2,14.62,15.45,24.3,11.35,19.79-8.17,20.75-52.07,1.19-60.85-8.62-4.17-18.91.25-23.82,8.12-3.96,6.02-5.61,13.97-5.67,21.94v.22Z"/><path d="M542.94,420.73c6.32.51,13.26.4,17.61,5.04,3.13,3.37,3.27,8.62,1.01,12.55-4.06,7.44-13.55,10.96-18.78,17.87-9.97,12.23-1.2,40.84-7.87,54.69-5.2,9.94-19.8,10.2-25.49.63-1.77-2.92-2.39-6.36-2.67-9.75-.48-6.77-.18-18.39-.26-27.08,0-9.44,0-19.33,0-28.58.11-7.24-.51-16.19,4.17-21.1,8.19-8.81,21.57-4.5,32.09-4.28h.2Z"/><path d="M655.7,462.32c-.99,6.06-5.97,9.88-11.83,10.62-6.53,1.07-16.08.69-23.77.8-10.25.35-24.61-.53-24.87,11.62.64,8.16,9.76,13.52,17.48,13.36,8.52.2,16.54-5.94,24.39-7.29,6.46-1.49,13.76,2.31,11.99,9.71-.9,4.22-4.87,8.42-9.73,11.41-6.47,4.05-14.18,6.29-22.08,7.05-35.36,3.31-58.06-21.7-53.96-56.71,1.69-18.08,11.97-34.41,29.04-40.64,18.29-6.86,41.61-3.46,54.17,12.39,5.95,7.6,10.67,17.69,9.2,27.51l-.03.16ZM593.73,449.93c.4,8.47,13.29,9.72,20.26,9.03,5.33-.61,11.89-1.87,13.52-7.39.93-4.05-3.09-9.08-8.89-11.41-8.48-3.68-23.22-.66-24.88,9.62v.15Z"/><path d="M564.6,539.3c14.15,3.13,12.28,16.73,12.35,28.08-.1,24.42.2,68.12-.12,89.81.27,12.93-15.45,18.57-24.27,10.24-4.04-3.64-4.58-9.06-4.64-14.26-.09-22.9,0-71.71-.03-93.33.07-4.95-.25-10.08,2.52-14.29,3.04-4.33,8.45-6.99,14.02-6.28l.16.03Z"/><path d="M610.17,674.59c-17.31-.34-26.56-12.92-27.32-29.23-.6-11.19-.2-23.16-.31-34.63.66-13.91-2.82-28.6,8.22-33.54,8.88-3.42,16.35,2.61,17.22,12.13,1.01,7.52.52,17.87.66,26.37.27,9.85-.32,17.02,2.81,25.15,2.9,7.56,11.17,12.14,18.47,8.21,16.4-9.81,8.89-44.11,11.91-60.74,1.15-10.6,11.92-15.76,20.3-9.07,5.51,5.07,4.74,11.29,4.99,20.8,0,7.99,0,16.11,0,24.18,0,7.08,0,14.33,0,21.2-.16,10.58.56,17.14-4.89,22.09-8.08,6.41-19.53,3.86-29.08,4.92-7.48.51-15.09,2.38-22.78,2.17h-.19Z"/><path d="M734.55,671.96c-16.04.88-29.11,6.39-44.29-3.12-14.38-8.97-19.91-26.09-19.9-43.06-.2-12.86,2.79-26.83,10.67-36.42,9.51-12.15,23.63-15.06,38.31-13.86,20.07.82,16.83-10.31,22.82-23.85,5.04-10.23,16.88-8.27,20.57,1.7,2.33,7.82,1.25,13,1.52,22.66,0,9.45,0,18.85,0,28.42,0,4.52,0,9.09,0,13.57-.03,14.57.04,24.78-.02,35.22.67,20.35-14.41,18.57-29.49,18.75h-.19ZM695.01,624.48c.03,6.81,1.15,13.78,3.95,19.44,5.31,11.67,19.64,16.32,29.82,7.94,7.05-5.5,9.96-16.6,10.17-26.7.67-15.42-4.73-31.64-21.02-32.35-16.14-.14-23.29,16.97-22.92,31.46v.21Z"/><path d="M798.45,549.87c.02,10.37-13.93,13.93-22.1,10.3-8.83-3.34-9.89-14.69-1.71-19.38,8.22-5,23.31-2.07,23.81,8.91v.17ZM786.29,572.23c13.03,2.8,12.64,17.87,12.53,28.8,0,11.03,0,26.51,0,38.55-.46,10.94,1.79,21.25-4.63,27.67-6.05,5.97-17.19,5.74-21.98-1.75-3.3-4.82-3.07-11.92-3.18-18.06-.03-8.94,0-18.16-.01-27.35,0-6.19,0-12.37,0-18.5.24-9.08-.74-14.15,1.86-20.96,2.49-5.56,8.89-9.41,15.26-8.43l.16.03Z"/><path d="M905.01,622.55c.45,23.47-13.83,44.25-37.13,49.14-14.73,3.31-31.43,1.79-44.29-6.52-21.15-13.28-26.17-43.92-16.11-65.64,4.68-9.94,13.12-17.9,23.22-22.21,10.89-4.71,23.27-5.71,34.92-3.44,23.99,4.32,39.83,23.95,39.38,48.47v.2ZM828.97,622.68c-.44,18.03,13.44,36.16,32.59,29.33,20.2-8.13,22.64-41.39,6.2-54.49-9.41-7.6-24.25-5.8-31.76,3.64-4.76,5.64-7,13.51-7.03,21.31v.21Z"/><path d="M937.84,655.61c.29,12.73-11.17,20.38-22.85,16.23-10.39-3.32-12.89-18.15-7.72-26.5,2.49-4.07,7.06-6.2,11.75-6.59,10.47-1.08,18.88,5.76,18.83,16.66v.2Z"/></g></svg></div>
+  <div class="nav-links">
+    <a class="nav-link" href="#quees">Qué es</a>
+    <a class="nav-link" href="#paquetes">Paquetes</a>
+    <a class="nav-link" href="#faq">FAQ</a>
+    <a class="nav-cta" href="#paquetes"><span class="dot-sun" style="width:7px;height:7px"></span>Ver negocios</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="dot-pattern"></div>
+  <div class="hero-dot" style="width:320px;height:320px;background:rgba(196,70,58,.06);top:-80px;right:-80px"></div>
+  <div class="hero-dot" style="width:180px;height:180px;background:rgba(196,70,58,.05);bottom:80px;left:-40px"></div>
+  <div class="hero-dot" style="width:56px;height:56px;background:rgba(196,70,58,.08);top:30%;right:9%"></div>
+  <div class="hero-dot" style="width:32px;height:32px;background:rgba(196,70,58,.1);top:22%;left:11%"></div>
+  <div class="hero-dot" style="width:12px;height:12px;background:var(--rojo);top:40%;left:6%;opacity:.25"></div>
+  <div class="hero-dot" style="width:8px;height:8px;background:var(--rojo);bottom:32%;right:7%;opacity:.2"></div>
+
+  <div class="hero-label"><span class="dot-sun" style="width:8px;height:8px"></span>dar forma / <strong>empezar</strong> / activar</div>
+  <div class="hero-logo" style="height:110px;display:flex;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="200 380 800 380" style="height:100%;width:auto;display:block"><g fill="#C4463A"><path d="M720.99,444.8h0c1.93-4.45,8.64-2.27,7.59,2.47,3.22-3.64,8.92.51,6.46,4.69,4.18-2.47,8.33,3.24,4.69,6.46,4.74-1.05,6.92,5.65,2.47,7.59,4.83.46,4.83,7.52,0,7.98,4.45,1.93,2.27,8.64-2.47,7.59,3.64,3.22-.51,8.92-4.69,6.46,2.47,4.18-3.24,8.33-6.46,4.69,1.05,4.74-5.65,6.92-7.59,2.47-.46,4.83-7.52,4.83-7.98,0-1.93,4.45-8.64,2.27-7.59-2.47-3.22,3.64-8.92-.51-6.46-4.69-4.18,2.47-8.33-3.24-4.69-6.46-4.74,1.05-6.92-5.65-2.47-7.59-4.83-.46-4.83-7.52,0-7.98-4.45-1.93-2.27-8.64,2.47-7.59-3.64-3.22.51-8.92,4.69-6.46-2.47-4.18,3.24-8.33,6.46-4.69-1.05-4.74,5.65-6.92,7.59-2.47.46-4.83,7.52-4.83,7.98,0Z"/><path d="M463.7,419.9c25.56.03,40.12,22.56,40.11,47,.36,14.87-3,32.59-13.7,42.62-10.47,10.18-22.86,10.07-36.43,10.09-17.14.38-14.05,14.25-20.8,24.75-5.51,8.44-17.73,4.77-19.86-4.28-1.38-6.7-.65-11.14-.84-20.27,0-4.93,0-9.66,0-14.73,0-20.15-.02-45.59.02-64.43-1.07-19.43,14.69-18.02,29.41-18.79,7.31-.39,14.56-1.98,21.89-1.96h.19ZM436.72,470c0,6.79,1.21,13.57,4,19.22,4.14,9.2,14.62,15.45,24.3,11.35,19.79-8.17,20.75-52.07,1.19-60.85-8.62-4.17-18.91.25-23.82,8.12-3.96,6.02-5.61,13.97-5.67,21.94v.22Z"/><path d="M542.94,420.73c6.32.51,13.26.4,17.61,5.04,3.13,3.37,3.27,8.62,1.01,12.55-4.06,7.44-13.55,10.96-18.78,17.87-9.97,12.23-1.2,40.84-7.87,54.69-5.2,9.94-19.8,10.2-25.49.63-1.77-2.92-2.39-6.36-2.67-9.75-.48-6.77-.18-18.39-.26-27.08,0-9.44,0-19.33,0-28.58.11-7.24-.51-16.19,4.17-21.1,8.19-8.81,21.57-4.5,32.09-4.28h.2Z"/><path d="M655.7,462.32c-.99,6.06-5.97,9.88-11.83,10.62-6.53,1.07-16.08.69-23.77.8-10.25.35-24.61-.53-24.87,11.62.64,8.16,9.76,13.52,17.48,13.36,8.52.2,16.54-5.94,24.39-7.29,6.46-1.49,13.76,2.31,11.99,9.71-.9,4.22-4.87,8.42-9.73,11.41-6.47,4.05-14.18,6.29-22.08,7.05-35.36,3.31-58.06-21.7-53.96-56.71,1.69-18.08,11.97-34.41,29.04-40.64,18.29-6.86,41.61-3.46,54.17,12.39,5.95,7.6,10.67,17.69,9.2,27.51l-.03.16ZM593.73,449.93c.4,8.47,13.29,9.72,20.26,9.03,5.33-.61,11.89-1.87,13.52-7.39.93-4.05-3.09-9.08-8.89-11.41-8.48-3.68-23.22-.66-24.88,9.62v.15Z"/><path d="M564.6,539.3c14.15,3.13,12.28,16.73,12.35,28.08-.1,24.42.2,68.12-.12,89.81.27,12.93-15.45,18.57-24.27,10.24-4.04-3.64-4.58-9.06-4.64-14.26-.09-22.9,0-71.71-.03-93.33.07-4.95-.25-10.08,2.52-14.29,3.04-4.33,8.45-6.99,14.02-6.28l.16.03Z"/><path d="M610.17,674.59c-17.31-.34-26.56-12.92-27.32-29.23-.6-11.19-.2-23.16-.31-34.63.66-13.91-2.82-28.6,8.22-33.54,8.88-3.42,16.35,2.61,17.22,12.13,1.01,7.52.52,17.87.66,26.37.27,9.85-.32,17.02,2.81,25.15,2.9,7.56,11.17,12.14,18.47,8.21,16.4-9.81,8.89-44.11,11.91-60.74,1.15-10.6,11.92-15.76,20.3-9.07,5.51,5.07,4.74,11.29,4.99,20.8,0,7.99,0,16.11,0,24.18,0,7.08,0,14.33,0,21.2-.16,10.58.56,17.14-4.89,22.09-8.08,6.41-19.53,3.86-29.08,4.92-7.48.51-15.09,2.38-22.78,2.17h-.19Z"/><path d="M734.55,671.96c-16.04.88-29.11,6.39-44.29-3.12-14.38-8.97-19.91-26.09-19.9-43.06-.2-12.86,2.79-26.83,10.67-36.42,9.51-12.15,23.63-15.06,38.31-13.86,20.07.82,16.83-10.31,22.82-23.85,5.04-10.23,16.88-8.27,20.57,1.7,2.33,7.82,1.25,13,1.52,22.66,0,9.45,0,18.85,0,28.42,0,4.52,0,9.09,0,13.57-.03,14.57.04,24.78-.02,35.22.67,20.35-14.41,18.57-29.49,18.75h-.19ZM695.01,624.48c.03,6.81,1.15,13.78,3.95,19.44,5.31,11.67,19.64,16.32,29.82,7.94,7.05-5.5,9.96-16.6,10.17-26.7.67-15.42-4.73-31.64-21.02-32.35-16.14-.14-23.29,16.97-22.92,31.46v.21Z"/><path d="M798.45,549.87c.02,10.37-13.93,13.93-22.1,10.3-8.83-3.34-9.89-14.69-1.71-19.38,8.22-5,23.31-2.07,23.81,8.91v.17ZM786.29,572.23c13.03,2.8,12.64,17.87,12.53,28.8,0,11.03,0,26.51,0,38.55-.46,10.94,1.79,21.25-4.63,27.67-6.05,5.97-17.19,5.74-21.98-1.75-3.3-4.82-3.07-11.92-3.18-18.06-.03-8.94,0-18.16-.01-27.35,0-6.19,0-12.37,0-18.5.24-9.08-.74-14.15,1.86-20.96,2.49-5.56,8.89-9.41,15.26-8.43l.16.03Z"/><path d="M905.01,622.55c.45,23.47-13.83,44.25-37.13,49.14-14.73,3.31-31.43,1.79-44.29-6.52-21.15-13.28-26.17-43.92-16.11-65.64,4.68-9.94,13.12-17.9,23.22-22.21,10.89-4.71,23.27-5.71,34.92-3.44,23.99,4.32,39.83,23.95,39.38,48.47v.2ZM828.97,622.68c-.44,18.03,13.44,36.16,32.59,29.33,20.2-8.13,22.64-41.39,6.2-54.49-9.41-7.6-24.25-5.8-31.76,3.64-4.76,5.64-7,13.51-7.03,21.31v.21Z"/><path d="M937.84,655.61c.29,12.73-11.17,20.38-22.85,16.23-10.39-3.32-12.89-18.15-7.72-26.5,2.49-4.07,7.06-6.2,11.75-6.59,10.47-1.08,18.88,5.76,18.83,16.66v.2Z"/></g></svg></div>
+  <div class="hero-tagline" style="height:22px;display:flex;justify-content:center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="280 540 800 80" style="height:100%;width:auto;display:block"><defs><style>.cc2{font-family:Arial,sans-serif;font-weight:700}.cc3{font-family:Arial,sans-serif;font-weight:400}</style></defs><text fill="#C4463A" font-size="60" x="338" y="590"><tspan class="cc3">dar forma/</tspan><tspan class="cc2">empezar</tspan><tspan class="cc3">/activar</tspan></text></svg></div>
+  <p class="hero-sub">
+    Llegaste con una idea.<br>
+    <strong>Sales con un negocio listo para ejecutar.</strong>
+  </p>
+  <div class="hero-ctas">
+    <a class="btn-primary" href="#paquetes">Explorar negocios disponibles</a>
+    <a class="btn-secondary" href="#quees">¿Cómo funciona?</a>
+  </div>
+  <div class="hero-scroll">
+    <span>Descubrir</span>
+    <div class="scroll-dots"><div class="scroll-dot"></div><div class="scroll-dot"></div><div class="scroll-dot"></div></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">48h</div><div class="stat-label">Entrega · incluye personalización</div></div>
+  <div class="stat"><div class="stat-num">1</div><div class="stat-label">Dueña por negocio · siempre</div></div>
+  <div class="stat"><div class="stat-num">3</div><div class="stat-label">Niveles según qué tan lista salir</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Exclusivo · solo tuyo · para siempre</div></div>
+</div>
+
+<!-- PROBLEMA -->
+<section style="background:var(--crema2)" id="problema">
+  <div class="sec-inner">
+    <div class="sec-label reveal"><span class="dot-sun"></span>El problema que resuelve Preludio</div>
+    <h2 class="sec-title reveal">Millones de ideas.<br><em>Muy pocos negocios reales.</em></h2>
+    <p class="sec-desc reveal">El camino entre tener una idea y tener un negocio estructurado está roto. Preludio lo acorta.</p>
+    <div class="prob-grid">
+      <div class="prob-card sin reveal">
+        <div class="prob-tag"><span class="ds"></span>Sin Preludio</div>
+        <h3>El camino largo</h3>
+        <div class="prob-items">
+          <div class="prob-item"><span>—</span><span>Meses dando vueltas sin avanzar</span></div>
+          <div class="prob-item"><span>—</span><span>Sin nombre, sin concepto, sin dirección</span></div>
+          <div class="prob-item"><span>—</span><span>Logo genérico que no representa nada</span></div>
+          <div class="prob-item"><span>—</span><span>Sin estrategia ni plan de arranque</span></div>
+          <div class="prob-item"><span>—</span><span>Negocios que subsisten pero no escalan</span></div>
+        </div>
+        <div class="prob-tiempo"><div class="pt-num">∞</div><div class="pt-label">meses de confusión<br>y parálisis</div></div>
+      </div>
+      <div class="prob-card con reveal">
+        <div class="prob-tag"><span class="ds"></span>Con Preludio</div>
+        <h3>El camino corto</h3>
+        <div class="prob-items">
+          <div class="prob-item"><span>✦</span><span>Nombre y concepto — ya resueltos</span></div>
+          <div class="prob-item"><span>✦</span><span>Identidad visual completa y exclusiva</span></div>
+          <div class="prob-item"><span>✦</span><span>Estrategia, modelo y posicionamiento</span></div>
+          <div class="prob-item"><span>✦</span><span>Plan de lanzamiento para 30 días</span></div>
+          <div class="prob-item"><span>✦</span><span>Un negocio listo para el mercado</span></div>
+        </div>
+        <div class="prob-tiempo"><div class="pt-num">48h</div><div class="pt-label">y tienes todo<br>para empezar</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMINO -->
+<section style="background:var(--crema2)" id="camino">
+  <div class="sec-inner">
+    <div class="sec-label reveal"><span class="dot-sun"></span>La brecha que cierra Preludio</div>
+    <h2 class="sec-title reveal">Preludio <em>acorta</em><br>el camino.</h2>
+    <p class="sec-desc reveal">Del caos de no saber por dónde empezar a tener un negocio con nombre, identidad y plan — en 48 horas.</p>
+
+    <div class="camino-box reveal">
+      <div class="cam-endpoints">
+        <div class="cam-ep">
+          <div class="cam-dot-start"></div>
+          <div>
+            <div class="cam-ep-title">La idea</div>
+            <div class="cam-ep-sub">Vaga, sin forma, sin nombre</div>
+          </div>
+        </div>
+        <div class="cam-ep">
+          <div class="cam-dot-end"></div>
+          <div>
+            <div class="cam-ep-title red">El negocio</div>
+            <div class="cam-ep-sub">Listo para ejecutar</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="position:relative;width:100%;height:220px">
+        <div class="cam-preludio-badge">
+          <span class="cbd"></span>preludio<span class="cbd"></span>
+        </div>
+        <svg viewBox="0 0 1000 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;overflow:visible">
+          <defs>
+            <marker id="arr-m" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="rgba(154,138,122,0.35)"/></marker>
+            <marker id="arr-r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#C4463A"/></marker>
+            <filter id="glow-r"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <!-- Camino largo ondulado -->
+          <path class="path-draw" id="pLargo"
+            d="M 20,60 C 100,60 80,20 200,40 C 300,58 270,100 380,80 C 470,62 450,20 560,38 C 650,54 630,100 750,80 C 840,62 820,30 980,50"
+            stroke="rgba(154,138,122,0.28)" stroke-width="2.5" fill="none" stroke-dasharray="8,5" marker-end="url(#arr-m)"/>
+          <!-- Preguntas camino largo -->
+          <text x="200" y="22" text-anchor="middle" font-family="Nunito" font-size="10" font-weight="700" fill="rgba(154,138,122,0.55)">¿Cómo me llamo?</text>
+          <text x="380" y="62" text-anchor="middle" font-family="Nunito" font-size="10" font-weight="700" fill="rgba(154,138,122,0.55)">¿Qué vendo?</text>
+          <text x="560" y="20" text-anchor="middle" font-family="Nunito" font-size="10" font-weight="700" fill="rgba(154,138,122,0.55)">¿A quién?</text>
+          <text x="750" y="62" text-anchor="middle" font-family="Nunito" font-size="10" font-weight="700" fill="rgba(154,138,122,0.55)">¿Cómo arranco?</text>
+          <!-- Separador -->
+          <line x1="0" y1="110" x2="1000" y2="110" stroke="rgba(196,70,58,0.08)" stroke-width="1" stroke-dasharray="5,10"/>
+          <!-- Camino corto -->
+          <path class="path-draw fast" id="pCorto"
+            d="M 20,170 C 200,170 300,162 500,165 C 700,168 800,170 980,168"
+            stroke="#C4463A" stroke-width="3" fill="none" filter="url(#glow-r)" marker-end="url(#arr-r)"/>
+          <!-- Nodos camino corto -->
+          <circle id="cn1" cx="180" cy="164" r="5" fill="#C4463A" opacity="0"/>
+          <text id="ct1" x="180" y="152" text-anchor="middle" font-family="Nunito" font-size="10" font-weight="800" fill="#C4463A" opacity="0">Nombre</text>
+          <circle id="cn2" cx="360" cy="165" r="5" fill="#C4463A" opacity="0"/>
+          <text id="ct2" x="360" y="153" text-anchor="middle" font-family="Nunito" font-size="10" font-weight="800" fill="#C4463A" opacity="0">Identidad</text>
+          <circle id="cn3" cx="540" cy="166" r="5" fill="#C4463A" opacity="0"/>
+          <text id="ct3" x="540" y="154" text-anchor="middle" font-family="Nunito" font-size="10" font-weight="800" fill="#C4463A" opacity="0">Estrategia</text>
+          <circle id="cn4" cx="720" cy="167" r="5" fill="#C4463A" opacity="0"/>
+          <text id="ct4" x="720" y="155" text-anchor="middle" font-family="Nunito" font-size="10" font-weight="800" fill="#C4463A" opacity="0">Plan</text>
+          <circle id="cn5" cx="880" cy="168" r="5" fill="#C4463A" opacity="0"/>
+          <text id="ct5" x="880" y="156" text-anchor="middle" font-family="Nunito" font-size="10" font-weight="800" fill="#C4463A" opacity="0">Mercado</text>
+        </svg>
+      </div>
+
+      <div class="cam-footer">
+        <div class="dot-sun" style="width:7px;height:7px"></div>
+        <span>Con Preludio — claridad desde el primer día</span>
+        <div class="dot-sun" style="width:7px;height:7px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ ES -->
+<section style="background:var(--crema)" id="quees">
+  <div class="sec-inner">
+    <div class="quees-grid">
+      <div class="quees-text reveal">
+        <div class="sec-label"><span class="dot-sun"></span>Qué es Preludio</div>
+        <div class="quees-quote">"Tu negocio ya existía.<br>Solo necesitaba <em>forma."</em></div>
+        <p>Preludio no vende logos ni identidades visuales. Vende negocios completos y listos para ejecutarse. Llegas con una idea — vaga, sin nombre — y sales con todo resuelto.</p>
+        <p>Cada negocio es exclusivo. Se vende una sola vez. Cuando lo eliges, es tuyo para siempre.</p>
+        <div style="margin-top:24px"><a class="btn-primary" href="#paquetes">Ver negocios disponibles →</a></div>
+      </div>
+      <div class="qs-steps reveal">
+        <div class="qs"><div class="qs-num">1</div><div><h4>Explorás el catálogo</h4><p>Cada negocio tiene nombre, alma y dirección. Cuando uno se siente tuyo — lo es.</p></div></div>
+        <div class="qs"><div class="qs-num">2</div><div><h4>Elige tu nivel</h4><p>Concepto, Sistema o Lanzamiento — según qué tan lista quieres salir para ejecutar.</p></div></div>
+        <div class="qs"><div class="qs-num">3</div><div><h4>En 48h tienes todo</h4><p>Tu universo de marca completo, personalizado si aplica, listo para abrir. Solo tuyo.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTREGABLES -->
+<section style="background:var(--crema2)">
+  <div class="sec-inner">
+    <div class="sec-label reveal"><span class="dot-sun"></span>Qué viene dentro</div>
+    <h2 class="sec-title reveal">No es solo un logo.<br><em>Es un negocio empaquetado.</em></h2>
+    <p class="sec-desc reveal">Cada Preludio incluye todo lo que necesitás para existir, posicionarte y vender.</p>
+    <div class="ent-grid">
+      <div class="ent-card reveal"><div class="ent-ico">💡</div><div class="ent-name">Nombre + Concepto</div><div class="ent-desc">El nombre ya resuelto. Con historia, con alma. No tienes que pensar en eso — ya está.</div><div class="ent-niveles"><span class="pill r">Concepto</span><span class="pill r">Sistema</span><span class="pill r">Lanzamiento</span></div></div>
+      <div class="ent-card reveal"><div class="ent-ico">🎨</div><div class="ent-name">Identidad Visual</div><div class="ent-desc">Logo, paleta, tipografías, brandboard y mockups. Un sistema visual exclusivo.</div><div class="ent-niveles"><span class="pill r">Concepto</span><span class="pill r">Sistema</span><span class="pill r">Lanzamiento</span></div></div>
+      <div class="ent-card reveal"><div class="ent-ico">📖</div><div class="ent-name">Manual de Identidad</div><div class="ent-desc">Cómo usar tu marca para que siempre se vea coherente y profesional.</div><div class="ent-niveles"><span class="pill r">Concepto</span><span class="pill r">Sistema</span><span class="pill r">Lanzamiento</span></div></div>
+      <div class="ent-card reveal"><div class="ent-ico">🧭</div><div class="ent-name">Estrategia de Marca</div><div class="ent-desc">Propósito, cliente ideal, propuesta de valor y tono de voz. Sabés a quién le hablás.</div><div class="ent-niveles"><span class="pill a">Sistema</span><span class="pill a">Lanzamiento</span></div></div>
+      <div class="ent-card reveal"><div class="ent-ico">📊</div><div class="ent-name">Modelo de Negocio</div><div class="ent-desc">Qué vender, a qué precio, por qué canales. Más el radar de mercado.</div><div class="ent-niveles"><span class="pill a">Sistema</span><span class="pill a">Lanzamiento</span></div></div>
+      <div class="ent-card reveal"><div class="ent-ico">🚀</div><div class="ent-name">Kit de Lanzamiento</div><div class="ent-desc">Layouts listos, plan de ventas y guía financiera. Sales ejecutando desde hoy.</div><div class="ent-niveles"><span class="pill g">Lanzamiento</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PANEL PREVIEW -->
+<section class="panel-preview-section">
+  <div class="sec-inner">
+    <div class="pp-intro">
+      <!-- MINI PANEL -->
+      <div class="pp-visual reveal">
+        <div class="pp-topbar">
+          <div class="pp-tb-left">
+            <span class="pp-tb-logo">pre·ludio.</span>
+            <div class="pp-tb-sep"></div>
+            <span class="pp-tb-marca">Panel · Cami López</span>
+          </div>
+          <span class="pp-tb-badge">Lanzamiento</span>
+        </div>
+        <div class="pp-app">
+          <div class="pp-sidebar">
+            <div class="pp-slogo" style="height:20px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="200 380 800 380" style="height:100%;width:auto;display:block"><g fill="rgba(196,70,58,0.7)"><path d="M720.99,444.8h0c1.93-4.45,8.64-2.27,7.59,2.47,3.22-3.64,8.92.51,6.46,4.69,4.18-2.47,8.33,3.24,4.69,6.46,4.74-1.05,6.92,5.65,2.47,7.59,4.83.46,4.83,7.52,0,7.98,4.45,1.93,2.27,8.64-2.47,7.59,3.64,3.22-.51,8.92-4.69,6.46,2.47,4.18-3.24,8.33-6.46,4.69,1.05,4.74-5.65,6.92-7.59,2.47-.46,4.83-7.52,4.83-7.98,0-1.93,4.45-8.64,2.27-7.59-2.47-3.22,3.64-8.92-.51-6.46-4.69-4.18,2.47-8.33-3.24-4.69-6.46-4.74,1.05-6.92-5.65-2.47-7.59-4.83-.46-4.83-7.52,0-7.98-4.45-1.93-2.27-8.64,2.47-7.59-3.64-3.22.51-8.92,4.69-6.46-2.47-4.18,3.24-8.33,6.46-4.69-1.05-4.74,5.65-6.92,7.59-2.47.46-4.83,7.52-4.83,7.98,0Z"/><path d="M463.7,419.9c25.56.03,40.12,22.56,40.11,47,.36,14.87-3,32.59-13.7,42.62-10.47,10.18-22.86,10.07-36.43,10.09-17.14.38-14.05,14.25-20.8,24.75-5.51,8.44-17.73,4.77-19.86-4.28-1.38-6.7-.65-11.14-.84-20.27,0-4.93,0-9.66,0-14.73,0-20.15-.02-45.59.02-64.43-1.07-19.43,14.69-18.02,29.41-18.79,7.31-.39,14.56-1.98,21.89-1.96h.19ZM436.72,470c0,6.79,1.21,13.57,4,19.22,4.14,9.2,14.62,15.45,24.3,11.35,19.79-8.17,20.75-52.07,1.19-60.85-8.62-4.17-18.91.25-23.82,8.12-3.96,6.02-5.61,13.97-5.67,21.94v.22Z"/><path d="M542.94,420.73c6.32.51,13.26.4,17.61,5.04,3.13,3.37,3.27,8.62,1.01,12.55-4.06,7.44-13.55,10.96-18.78,17.87-9.97,12.23-1.2,40.84-7.87,54.69-5.2,9.94-19.8,10.2-25.49.63-1.77-2.92-2.39-6.36-2.67-9.75-.48-6.77-.18-18.39-.26-27.08,0-9.44,0-19.33,0-28.58.11-7.24-.51-16.19,4.17-21.1,8.19-8.81,21.57-4.5,32.09-4.28h.2Z"/><path d="M655.7,462.32c-.99,6.06-5.97,9.88-11.83,10.62-6.53,1.07-16.08.69-23.77.8-10.25.35-24.61-.53-24.87,11.62.64,8.16,9.76,13.52,17.48,13.36,8.52.2,16.54-5.94,24.39-7.29,6.46-1.49,13.76,2.31,11.99,9.71-.9,4.22-4.87,8.42-9.73,11.41-6.47,4.05-14.18,6.29-22.08,7.05-35.36,3.31-58.06-21.7-53.96-56.71,1.69-18.08,11.97-34.41,29.04-40.64,18.29-6.86,41.61-3.46,54.17,12.39,5.95,7.6,10.67,17.69,9.2,27.51l-.03.16ZM593.73,449.93c.4,8.47,13.29,9.72,20.26,9.03,5.33-.61,11.89-1.87,13.52-7.39.93-4.05-3.09-9.08-8.89-11.41-8.48-3.68-23.22-.66-24.88,9.62v.15Z"/><path d="M564.6,539.3c14.15,3.13,12.28,16.73,12.35,28.08-.1,24.42.2,68.12-.12,89.81.27,12.93-15.45,18.57-24.27,10.24-4.04-3.64-4.58-9.06-4.64-14.26-.09-22.9,0-71.71-.03-93.33.07-4.95-.25-10.08,2.52-14.29,3.04-4.33,8.45-6.99,14.02-6.28l.16.03Z"/><path d="M610.17,674.59c-17.31-.34-26.56-12.92-27.32-29.23-.6-11.19-.2-23.16-.31-34.63.66-13.91-2.82-28.6,8.22-33.54,8.88-3.42,16.35,2.61,17.22,12.13,1.01,7.52.52,17.87.66,26.37.27,9.85-.32,17.02,2.81,25.15,2.9,7.56,11.17,12.14,18.47,8.21,16.4-9.81,8.89-44.11,11.91-60.74,1.15-10.6,11.92-15.76,20.3-9.07,5.51,5.07,4.74,11.29,4.99,20.8,0,7.99,0,16.11,0,24.18,0,7.08,0,14.33,0,21.2-.16,10.58.56,17.14-4.89,22.09-8.08,6.41-19.53,3.86-29.08,4.92-7.48.51-15.09,2.38-22.78,2.17h-.19Z"/><path d="M734.55,671.96c-16.04.88-29.11,6.39-44.29-3.12-14.38-8.97-19.91-26.09-19.9-43.06-.2-12.86,2.79-26.83,10.67-36.42,9.51-12.15,23.63-15.06,38.31-13.86,20.07.82,16.83-10.31,22.82-23.85,5.04-10.23,16.88-8.27,20.57,1.7,2.33,7.82,1.25,13,1.52,22.66,0,9.45,0,18.85,0,28.42,0,4.52,0,9.09,0,13.57-.03,14.57.04,24.78-.02,35.22.67,20.35-14.41,18.57-29.49,18.75h-.19ZM695.01,624.48c.03,6.81,1.15,13.78,3.95,19.44,5.31,11.67,19.64,16.32,29.82,7.94,7.05-5.5,9.96-16.6,10.17-26.7.67-15.42-4.73-31.64-21.02-32.35-16.14-.14-23.29,16.97-22.92,31.46v.21Z"/><path d="M798.45,549.87c.02,10.37-13.93,13.93-22.1,10.3-8.83-3.34-9.89-14.69-1.71-19.38,8.22-5,23.31-2.07,23.81,8.91v.17ZM786.29,572.23c13.03,2.8,12.64,17.87,12.53,28.8,0,11.03,0,26.51,0,38.55-.46,10.94,1.79,21.25-4.63,27.67-6.05,5.97-17.19,5.74-21.98-1.75-3.3-4.82-3.07-11.92-3.18-18.06-.03-8.94,0-18.16-.01-27.35,0-6.19,0-12.37,0-18.5.24-9.08-.74-14.15,1.86-20.96,2.49-5.56,8.89-9.41,15.26-8.43l.16.03Z"/><path d="M905.01,622.55c.45,23.47-13.83,44.25-37.13,49.14-14.73,3.31-31.43,1.79-44.29-6.52-21.15-13.28-26.17-43.92-16.11-65.64,4.68-9.94,13.12-17.9,23.22-22.21,10.89-4.71,23.27-5.71,34.92-3.44,23.99,4.32,39.83,23.95,39.38,48.47v.2ZM828.97,622.68c-.44,18.03,13.44,36.16,32.59,29.33,20.2-8.13,22.64-41.39,6.2-54.49-9.41-7.6-24.25-5.8-31.76,3.64-4.76,5.64-7,13.51-7.03,21.31v.21Z"/><path d="M937.84,655.61c.29,12.73-11.17,20.38-22.85,16.23-10.39-3.32-12.89-18.15-7.72-26.5,2.49-4.07,7.06-6.2,11.75-6.59,10.47-1.08,18.88,5.76,18.83,16.66v.2Z"/></g></svg></div>
+            <div class="pp-sec-label">Tu marca</div>
+            <div class="pp-nav-item active"><div class="pp-nav-ico">🏠</div><span>Resumen</span></div>
+            <div class="pp-nav-item"><div class="pp-nav-ico">🎨</div><span>Identidad</span></div>
+            <div class="pp-nav-item"><div class="pp-nav-ico">🖼</div><span>Brandboard</span></div>
+            <div class="pp-sec-label" style="margin-top:8px">Estrategia</div>
+            <div class="pp-nav-item"><div class="pp-nav-ico">🧭</div><span>Estrategia</span></div>
+            <div class="pp-nav-item"><div class="pp-nav-ico">📡</div><span>Radar</span></div>
+            <div class="pp-sec-label" style="margin-top:8px">Ejecución</div>
+            <div class="pp-nav-item"><div class="pp-nav-ico">🚀</div><span>Kit</span></div>
+          </div>
+          <div class="pp-content">
+            <div class="pp-content-header">
+              <div class="pp-content-label">Panel de control</div>
+              <div class="pp-content-title">Tu universo de marca</div>
+            </div>
+            <div class="pp-cards">
+              <div class="pp-card"><div class="pp-card-ico">🎨</div><div class="pp-card-name">Identidad</div><div class="pp-card-sub">Logo · Paleta</div></div>
+              <div class="pp-card"><div class="pp-card-ico">🧭</div><div class="pp-card-name">Estrategia</div><div class="pp-card-sub">Propósito</div></div>
+              <div class="pp-card"><div class="pp-card-ico">🚀</div><div class="pp-card-name">Kit</div><div class="pp-card-sub">Layouts</div></div>
+            </div>
+            <div class="pp-paleta">
+              <div class="pp-swatch" style="background:#C4785A"></div>
+              <div class="pp-swatch" style="background:#7A9BB5"></div>
+              <div class="pp-swatch" style="background:#C4908A"></div>
+              <div class="pp-swatch" style="background:#F5F2EE;border:1px solid rgba(0,0,0,.1)"></div>
+              <div class="pp-swatch" style="background:#2A1F1A"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEXTO -->
+      <div class="pp-text reveal">
+        <div class="sec-label"><span class="dot-sun"></span>Así recibís tu negocio</div>
+        <h2>No un Drive.<br><em>Un universo.</em></h2>
+        <p>Cada compradora recibe acceso a su propio Panel de Control de Marca — una página privada donde vive todo su negocio, organizado y navegable.</p>
+        <p>No es un zip con archivos. Es la experiencia de llegar y encontrar todo tuyo, listo, con tu nombre.</p>
+        <div class="pp-features">
+          <div class="pp-feature">
+            <div class="pf-ico">🎨</div>
+            <div><div class="pp-feature-text">Identidad visual completa</div><div class="pp-feature-sub">Logo, paleta, tipografías, brandboard</div></div>
+          </div>
+          <div class="pp-feature">
+            <div class="pf-ico">🧭</div>
+            <div><div class="pp-feature-text">Estrategia y mensajes</div><div class="pp-feature-sub">Propósito, tono, vocabulario, radar</div></div>
+          </div>
+          <div class="pp-feature">
+            <div class="pf-ico">🚀</div>
+            <div><div class="pp-feature-text">Kit de lanzamiento interactivo</div><div class="pp-feature-sub">Checklist, layouts y primeras acciones</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAQUETES -->
+<section style="background:var(--crema)" id="paquetes">
+  <div class="sec-inner">
+    <div class="sec-label reveal"><span class="dot-sun"></span>Los tres niveles</div>
+    <h2 class="sec-title reveal">Elige qué tan lista<br>quieres <em>salir.</em></h2>
+    <p class="sec-desc reveal">Cada nivel responde a una pregunta: ¿qué tan preparada quieres estar para ejecutar desde el día uno?</p>
+    <div class="paq-grid">
+      <div class="paq reveal">
+        <div class="paq-level">Nivel 01</div>
+        <div class="paq-name">Concepto</div>
+        <div class="paq-desc">El negocio existe. Ya tienes nombre, identidad y dirección clara.</div>
+        <div class="paq-cop">$700.000</div>
+        <div class="paq-usd">COP · ≈ USD $170</div>
+        <div class="paq-div"></div>
+        <div class="paq-inc">Incluye</div>
+        <div class="paq-items">
+          <div class="paq-item"><span class="ico-a">✦</span><span>Nombre + concepto del negocio</span></div>
+          <div class="paq-item"><span class="ico-a">✦</span><span>Identidad visual completa</span></div>
+          <div class="paq-item"><span class="ico-a">✦</span><span>Brandboard + manual de identidad</span></div>
+          <div class="paq-item"><span class="ico-a">✦</span><span>Panel de Control de Marca</span></div>
+          <div class="paq-item dim"><span class="ico-a">·</span><span>Estrategia y modelo de negocio</span></div>
+          <div class="paq-item dim"><span class="ico-a">·</span><span>Kit de lanzamiento</span></div>
+        </div>
+        <a class="paq-btn" href="#">Elegir Concepto →</a>
+      </div>
+      <div class="paq featured reveal">
+        <div class="paq-level">Nivel 02</div>
+        <div class="paq-name">Sistema</div>
+        <div class="paq-desc">El negocio funciona. Sabés quién sos, a quién le vendés y cómo posicionarte.</div>
+        <div class="paq-cop">$1.100.000</div>
+        <div class="paq-usd">COP · ≈ USD $265</div>
+        <div class="paq-div"></div>
+        <div class="paq-inc">Todo en Concepto, más</div>
+        <div class="paq-items">
+          <div class="paq-item"><span class="ico-a">✦</span><span>Estrategia de marca completa</span></div>
+          <div class="paq-item"><span class="ico-a">✦</span><span>Modelo de negocio + precios</span></div>
+          <div class="paq-item"><span class="ico-a">✦</span><span>Radar de mercado</span></div>
+          <div class="paq-item"><span class="ico-a">✦</span><span>Presentación ejecutiva</span></div>
+          <div class="paq-item dim"><span class="ico-a">·</span><span>Kit de lanzamiento</span></div>
+        </div>
+        <a class="paq-btn" href="#">Elegir Sistema →</a>
+      </div>
+      <div class="paq reveal">
+        <div class="paq-level">Nivel 03</div>
+        <div class="paq-name">Lanzamiento</div>
+        <div class="paq-desc">El negocio arranca. Salís ejecutando desde el día uno.</div>
+        <div class="paq-cop">$1.600.000</div>
+        <div class="paq-usd">COP · ≈ USD $385</div>
+        <div class="paq-div"></div>
+        <div class="paq-inc">Todo en Sistema, más</div>
+        <div class="paq-items">
+          <div class="paq-item"><span class="ico-a">✦</span><span>Kit de lanzamiento completo</span></div>
+          <div class="paq-item"><span class="ico-a">✦</span><span>Layouts Instagram y TikTok</span></div>
+          <div class="paq-item"><span class="ico-a">✦</span><span>Plan de ventas primeras semanas</span></div>
+          <div class="paq-item"><span class="ico-a">✦</span><span>Guía financiera básica</span></div>
+        </div>
+        <a class="paq-btn" href="#">Elegir Lanzamiento →</a>
+      </div>
+    </div>
+    <div class="exclusivo reveal">
+      <div class="exclusivo-ico">🔒</div>
+      <div>
+        <h4>Exclusividad garantizada</h4>
+        <p>Cada negocio se vende una sola vez. Cuando lo elegís, es tuyo para siempre. Nadie más tendrá este negocio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CADENA -->
+<section class="cadena-section">
+  <div class="sec-inner">
+    <div class="sec-label reveal"><span class="dot-sun" style="background:var(--amarillo)"></span>Por qué importa</div>
+    <h2 class="sec-title reveal">Un negocio bien estructurado<br>es <em>más que un negocio.</em></h2>
+    <p class="sec-desc reveal">Preludio contribuye a una cadena de cambio real.</p>
+    <div class="cadena-flow reveal">
+      <div class="cf"><div class="cf-num">1</div><div class="cf-title">La idea tiene forma</div><div class="cf-desc">Deja de ser algo vago y se convierte en un negocio con nombre, identidad y dirección.</div></div>
+      <div class="cf"><div class="cf-num">2</div><div class="cf-title">Entra al mercado</div><div class="cf-desc">Con estructura desde el inicio, podés cobrar más, diferenciarte y llegar a más personas.</div></div>
+      <div class="cf"><div class="cf-num">3</div><div class="cf-title">El negocio escala</div><div class="cf-desc">Una base sólida permite crecer. De vender por WhatsApp a tener una marca real.</div></div>
+      <div class="cf"><div class="cf-num">4</div><div class="cf-title">Otras condiciones de vida</div><div class="cf-desc">No solo un negocio — el primer paso hacia una vida diferente.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFIESTO -->
+<section class="manifiesto-section">
+  <div class="hero-dot" style="position:absolute;width:200px;height:200px;background:rgba(196,70,58,.05);top:-60px;left:-60px"></div>
+  <div class="hero-dot" style="position:absolute;width:100px;height:100px;background:rgba(196,70,58,.06);bottom:-20px;right:12%"></div>
+  <div class="hero-dot" style="position:absolute;width:18px;height:18px;background:var(--rojo);top:22%;right:16%;opacity:.12"></div>
+  <div class="mf-inner reveal">
+    <div class="mf-quote">
+      "Empecé pensando que el problema era visual.<br>
+      Pero mientras más profundo fui, más claro fue:<br>
+      lo que faltaba era estructura. Claridad.<br>
+      <em>El puente entre saber y hacer.</em>"
+    </div>
+    <div class="mf-attr"><span class="dot-sun"></span>La historia de origen de Preludio<span class="dot-sun"></span></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="sec-inner">
+    <div class="sec-label reveal"><span class="dot-sun"></span>Preguntas frecuentes</div>
+    <h2 class="sec-title reveal">Todo lo que<br>necesitás <em>saber.</em></h2>
+    <div class="faq-grid">
+      <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-q">¿Otra persona puede comprar el mismo negocio? <span class="faq-icon">+</span></div><div class="faq-a">No. Cada negocio se vende una sola vez y desaparece del catálogo al ser comprado. Tu negocio nunca será de nadie más — exclusividad total y permanente.</div></div>
+      <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-q">¿Puedo personalizar el negocio después? <span class="faq-icon">+</span></div><div class="faq-a">Sí. Los archivos son completamente tuyos y editables. El manual de identidad te guía cómo usarlos y adaptarlos. Puedes hacerlo completamente tuyo con el tiempo.</div></div>
+      <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-q">¿Y si no sé qué tipo de negocio quiero? <span class="faq-icon">+</span></div><div class="faq-a">Preludio está diseñado exactamente para eso. Cada negocio tiene un concepto claro con industria y dirección. Cuando uno resuena contigo — es señal. No necesitas tener todo claro antes de elegir.</div></div>
+      <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-q">¿Por qué 48 horas y no inmediato? <span class="faq-icon">+</span></div><div class="faq-a">Porque cada entrega incluye personalización: si el negocio lleva un nombre que podría ajustarse al tuyo, lo adaptamos. Además organizamos todos los archivos y armamos tu Panel de Control de Marca. Esas 48 horas son trabajo real en tu negocio.</div></div>
+      <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-q">¿Preludio reemplaza a un diseñador? <span class="faq-icon">+</span></div><div class="faq-a">No compite — es una categoría diferente. Preludio es para quien quiere empezar bien hoy. Si en el futuro quieres un proceso acompañado y personalizado desde cero, ese camino existe.</div></div>
+      <div class="faq-item reveal" onclick="toggleFaq(this)"><div class="faq-q">¿Cómo recibo todo después de comprar? <span class="faq-icon">+</span></div><div class="faq-a">En 48 horas recibís el link de tu Panel de Control de Marca — una página privada tuya donde encontrás todo: identidad, estrategia, manual, kit y layouts. No un Drive con carpetas. Un universo de marca navegable.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="dot-pattern"></div>
+  <div class="cta-inner reveal">
+    <div class="cta-label"><span class="dot-sun"></span>Tu negocio ya existe</div>
+    <h2 class="cta-title">Solo falta que<br>lo <em>descubras.</em></h2>
+    <p class="cta-sub">Cada negocio de Preludio tiene nombre, alma y dirección. Cuando sentís que uno es tuyo — lo es. Y ese momento puede ser hoy.</p>
+    <a class="btn-primary" href="#paquetes" style="font-size:14px;padding:18px 44px">Ver negocios disponibles →</a>
+    <div class="cta-note"><span class="dot-sun"></span>Exclusivos<span class="dot-sun"></span>Una sola dueña<span class="dot-sun"></span>Entrega en 48h</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo" style="height:28px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="200 380 800 380" style="height:100%;width:auto;display:block"><g fill="#C4463A"><path d="M720.99,444.8h0c1.93-4.45,8.64-2.27,7.59,2.47,3.22-3.64,8.92.51,6.46,4.69,4.18-2.47,8.33,3.24,4.69,6.46,4.74-1.05,6.92,5.65,2.47,7.59,4.83.46,4.83,7.52,0,7.98,4.45,1.93,2.27,8.64-2.47,7.59,3.64,3.22-.51,8.92-4.69,6.46,2.47,4.18-3.24,8.33-6.46,4.69,1.05,4.74-5.65,6.92-7.59,2.47-.46,4.83-7.52,4.83-7.98,0-1.93,4.45-8.64,2.27-7.59-2.47-3.22,3.64-8.92-.51-6.46-4.69-4.18,2.47-8.33-3.24-4.69-6.46-4.74,1.05-6.92-5.65-2.47-7.59-4.83-.46-4.83-7.52,0-7.98-4.45-1.93-2.27-8.64,2.47-7.59-3.64-3.22.51-8.92,4.69-6.46-2.47-4.18,3.24-8.33,6.46-4.69-1.05-4.74,5.65-6.92,7.59-2.47.46-4.83,7.52-4.83,7.98,0Z"/><path d="M463.7,419.9c25.56.03,40.12,22.56,40.11,47,.36,14.87-3,32.59-13.7,42.62-10.47,10.18-22.86,10.07-36.43,10.09-17.14.38-14.05,14.25-20.8,24.75-5.51,8.44-17.73,4.77-19.86-4.28-1.38-6.7-.65-11.14-.84-20.27,0-4.93,0-9.66,0-14.73,0-20.15-.02-45.59.02-64.43-1.07-19.43,14.69-18.02,29.41-18.79,7.31-.39,14.56-1.98,21.89-1.96h.19ZM436.72,470c0,6.79,1.21,13.57,4,19.22,4.14,9.2,14.62,15.45,24.3,11.35,19.79-8.17,20.75-52.07,1.19-60.85-8.62-4.17-18.91.25-23.82,8.12-3.96,6.02-5.61,13.97-5.67,21.94v.22Z"/><path d="M542.94,420.73c6.32.51,13.26.4,17.61,5.04,3.13,3.37,3.27,8.62,1.01,12.55-4.06,7.44-13.55,10.96-18.78,17.87-9.97,12.23-1.2,40.84-7.87,54.69-5.2,9.94-19.8,10.2-25.49.63-1.77-2.92-2.39-6.36-2.67-9.75-.48-6.77-.18-18.39-.26-27.08,0-9.44,0-19.33,0-28.58.11-7.24-.51-16.19,4.17-21.1,8.19-8.81,21.57-4.5,32.09-4.28h.2Z"/><path d="M655.7,462.32c-.99,6.06-5.97,9.88-11.83,10.62-6.53,1.07-16.08.69-23.77.8-10.25.35-24.61-.53-24.87,11.62.64,8.16,9.76,13.52,17.48,13.36,8.52.2,16.54-5.94,24.39-7.29,6.46-1.49,13.76,2.31,11.99,9.71-.9,4.22-4.87,8.42-9.73,11.41-6.47,4.05-14.18,6.29-22.08,7.05-35.36,3.31-58.06-21.7-53.96-56.71,1.69-18.08,11.97-34.41,29.04-40.64,18.29-6.86,41.61-3.46,54.17,12.39,5.95,7.6,10.67,17.69,9.2,27.51l-.03.16ZM593.73,449.93c.4,8.47,13.29,9.72,20.26,9.03,5.33-.61,11.89-1.87,13.52-7.39.93-4.05-3.09-9.08-8.89-11.41-8.48-3.68-23.22-.66-24.88,9.62v.15Z"/><path d="M564.6,539.3c14.15,3.13,12.28,16.73,12.35,28.08-.1,24.42.2,68.12-.12,89.81.27,12.93-15.45,18.57-24.27,10.24-4.04-3.64-4.58-9.06-4.64-14.26-.09-22.9,0-71.71-.03-93.33.07-4.95-.25-10.08,2.52-14.29,3.04-4.33,8.45-6.99,14.02-6.28l.16.03Z"/><path d="M610.17,674.59c-17.31-.34-26.56-12.92-27.32-29.23-.6-11.19-.2-23.16-.31-34.63.66-13.91-2.82-28.6,8.22-33.54,8.88-3.42,16.35,2.61,17.22,12.13,1.01,7.52.52,17.87.66,26.37.27,9.85-.32,17.02,2.81,25.15,2.9,7.56,11.17,12.14,18.47,8.21,16.4-9.81,8.89-44.11,11.91-60.74,1.15-10.6,11.92-15.76,20.3-9.07,5.51,5.07,4.74,11.29,4.99,20.8,0,7.99,0,16.11,0,24.18,0,7.08,0,14.33,0,21.2-.16,10.58.56,17.14-4.89,22.09-8.08,6.41-19.53,3.86-29.08,4.92-7.48.51-15.09,2.38-22.78,2.17h-.19Z"/><path d="M734.55,671.96c-16.04.88-29.11,6.39-44.29-3.12-14.38-8.97-19.91-26.09-19.9-43.06-.2-12.86,2.79-26.83,10.67-36.42,9.51-12.15,23.63-15.06,38.31-13.86,20.07.82,16.83-10.31,22.82-23.85,5.04-10.23,16.88-8.27,20.57,1.7,2.33,7.82,1.25,13,1.52,22.66,0,9.45,0,18.85,0,28.42,0,4.52,0,9.09,0,13.57-.03,14.57.04,24.78-.02,35.22.67,20.35-14.41,18.57-29.49,18.75h-.19ZM695.01,624.48c.03,6.81,1.15,13.78,3.95,19.44,5.31,11.67,19.64,16.32,29.82,7.94,7.05-5.5,9.96-16.6,10.17-26.7.67-15.42-4.73-31.64-21.02-32.35-16.14-.14-23.29,16.97-22.92,31.46v.21Z"/><path d="M798.45,549.87c.02,10.37-13.93,13.93-22.1,10.3-8.83-3.34-9.89-14.69-1.71-19.38,8.22-5,23.31-2.07,23.81,8.91v.17ZM786.29,572.23c13.03,2.8,12.64,17.87,12.53,28.8,0,11.03,0,26.51,0,38.55-.46,10.94,1.79,21.25-4.63,27.67-6.05,5.97-17.19,5.74-21.98-1.75-3.3-4.82-3.07-11.92-3.18-18.06-.03-8.94,0-18.16-.01-27.35,0-6.19,0-12.37,0-18.5.24-9.08-.74-14.15,1.86-20.96,2.49-5.56,8.89-9.41,15.26-8.43l.16.03Z"/><path d="M905.01,622.55c.45,23.47-13.83,44.25-37.13,49.14-14.73,3.31-31.43,1.79-44.29-6.52-21.15-13.28-26.17-43.92-16.11-65.64,4.68-9.94,13.12-17.9,23.22-22.21,10.89-4.71,23.27-5.71,34.92-3.44,23.99,4.32,39.83,23.95,39.38,48.47v.2ZM828.97,622.68c-.44,18.03,13.44,36.16,32.59,29.33,20.2-8.13,22.64-41.39,6.2-54.49-9.41-7.6-24.25-5.8-31.76,3.64-4.76,5.64-7,13.51-7.03,21.31v.21Z"/><path d="M937.84,655.61c.29,12.73-11.17,20.38-22.85,16.23-10.39-3.32-12.89-18.15-7.72-26.5,2.49-4.07,7.06-6.2,11.75-6.59,10.47-1.08,18.88,5.76,18.83,16.66v.2Z"/></g></svg></div>
+  <div class="footer-belief">"Un negocio bien estructurado desde el inicio es el primer paso hacia otras condiciones de vida."</div>
+  <div class="footer-copy">Claridad desde el primer día.<br>© Preludio 2025</div>
+</footer>
+
+<script>
+// REVEAL
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('visible'), i * 70);
+      obs.unobserve(e.target);
+    }
+  });
+}, {threshold:0.08, rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// CAMINO ANIMATION
+const caminoObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      setTimeout(() => { const p = document.getElementById('pLargo'); if(p) p.classList.add('animating'); }, 400);
+      setTimeout(() => { const p = document.getElementById('pCorto'); if(p) p.classList.add('animating','fast'); }, 900);
+      [1,2,3,4,5].forEach((n,i) => {
+        setTimeout(() => {
+          const c = document.getElementById('cn'+n); const t = document.getElementById('ct'+n);
+          if(c){c.style.transition='opacity .4s';c.style.opacity='1'}
+          if(t){t.style.transition='opacity .4s';t.style.opacity='1'}
+        }, 1900 + i*200);
+      });
+      caminoObs.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.3});
+const caminoSection = document.querySelector('#camino');
+if(caminoSection) caminoObs.observe(caminoSection);
+
+function toggleFaq(el){
+  const open = el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+  if(!open) el.classList.add('open');
+}
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+});
+</script>
+</body>
+</html>
